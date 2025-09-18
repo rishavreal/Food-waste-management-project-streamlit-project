@@ -13,87 +13,83 @@ receivers= pd.read_csv('receivers_data.csv')
 food_listings= pd.read_csv('food_listings_data.csv')
 claims_data= pd.read_csv('claims_data.csv')
 
-#st.image("C:\Users\asus\Downloads\Food Waste Bin Pizza.webp")
+st.image("C:\Users\asus\Downloads\Food Waste Bin Pizza.webp")
 
-#   c.execute("""
-#       Create table if not exists providers(
-#       Provider_ID Integer primary key,
-#       Name text,
-#       Type text,
-#   	 Address text,
-#   	 City text,
-#   	 Contact text
-#   
-#   )
-#   """)
-#   conn.commit()
-#   
-#   for i, row in providers.iterrows():
-#       c.execute("""
-#           Insert into providers(Provider_ID, Name, Type, Address, City, Contact)
-#           values(?, ?, ?, ?, ?, ?)
-#       """, tuple(row))
-#   
-#   c.execute("""
-#       Create table if not exists receivers(
-#       Receiver_ID Integer primary key,
-#       Name text,
-#       Type text,
-#   	City text,
-#   	Contact text
-#   
-#   )
-#   """)
-#   conn.commit()
-#   for i, row in receivers.iterrows():
-#       c.execute("""
-#           Insert into receivers(Receiver_ID, Name, Type, City, Contact)
-#           values(?, ?, ?, ?, ?)
-#       """, tuple(row))
-#   
-#   c.execute("""
-#       Create table if not exists food_listings(
-#       Food_ID Integer primary key,
-#       Food_Name text,
-#       Quantity integer,
-#       Expiry_Date text,
-#       Provider_ID integer,
-#       Provider_Type text,
-#       Location varchar(100),
-#       Food_Type text,
-#       Meal_Type text
-#   )
-#   """)
-#   conn.commit()
-#     
-#   food_listings['Expiry_Date']= food_listings['Expiry_Date'].astype(str)
-#   for i, row in food_listings.iterrows():
-#       c.execute("""
-#           Insert into food_listings(Food_ID, Food_Name, Quantity, Expiry_Date, Provider_ID, Provider_Type, Location, Food_Type, Meal_Type)
-#           values(?, ?, ?, ?, ?, ?, ?, ?, ?)
-#       """, tuple(row))
-#   
-#   c.execute("""
-#       Create table if not exists claims_data(
-#       Claim_ID integer primary key,
-#   	Food_ID	integer,
-#       Receiver_ID integer,
-#   	Status text,
-#   	Timestamp text
-#   
-#   )
-#   """)
-#   conn.commit()
-#   claims_data['Timestamp']= claims_data['Timestamp'].astype(str)
-#   for i, row in claims_data.iterrows():
-#       c.execute("""
-#           Insert into claims_data(Claim_ID, Food_ID, Receiver_ID, Status, Timestamp)
-#           values(?, ?, ?, ?, ?)
-#       """, tuple(row))
-#       
-#        
-#     
-#   
+c.execute("""
+        Create table if not exists providers(
+        Provider_ID Integer primary key,
+        Name text, 
+        Type text,
+    	Address text,
+        City text,
+    	Contact text
+        )
+    """)
+conn.commit()
+   
+for i, row in providers.iterrows():
+       c.execute("""
+           Insert into providers(Provider_ID, Name, Type, Address, City, Contact) 
+           values(?, ?, ?, ?, ?, ?)
+       """, tuple(row))    
+c.execute("""
+       Create table if not exists receivers(
+       Receiver_ID Integer primary key,
+       Name text,
+       Type text,
+   	City text,
+   	Contact text
+    )
+   """)
+conn.commit()
+for i, row in receivers.iterrows():
+       c.execute("""
+           Insert into receivers(Receiver_ID, Name, Type, City, Contact)
+           values(?, ?, ?, ?, ?)
+       """, tuple(row))
+          
+c.execute("""
+      Create table if not exists food_listings(
+       Food_ID Integer primary key,
+       Food_Name text,
+       Quantity integer,
+       Expiry_Date text,
+       Provider_ID integer,
+       Provider_Type text,
+       Location varchar(100),
+       Food_Type text,
+       Meal_Type text
+        )
+  """)
+conn.commit()
+     
+food_listings['Expiry_Date']= food_listings['Expiry_Date'].astype(str)
+for i, row in food_listings.iterrows():
+       c.execute("""
+           Insert into food_listings(Food_ID, Food_Name, Quantity, Expiry_Date, Provider_ID, Provider_Type, Location, Food_Type, Meal_Type)
+           values(?, ?, ?, ?, ?, ?, ?, ?, ?)
+       """, tuple(row))
+   
+c.execute("""
+       Create table if not exists claims_data(
+       Claim_ID integer primary key,
+       Food_ID integer,
+       Receiver_ID integer,
+       Status text,
+       Timestamp text
+         )
+    """)
+conn.commit()
+claims_data['Timestamp']= claims_data['Timestamp'].astype(str)
+for i, row in claims_data.iterrows():
+    c.execute("""
+          Insert into claims_data(Claim_ID, Food_ID, Receiver_ID, Status, Timestamp)
+          values(?, ?, ?, ?, ?)
+       """, tuple(row))
+       
+        
+     
+   
 st.set_page_config(page_title="Food Waste Management System", layout= "wide")
 st.title("Food Waste Management System")
 st.image("C:/Users/asus/Downloads/b52333ca-6f25-4cb2-9883-8b81d7d600c3.jpg")
@@ -253,6 +249,7 @@ elif choice== "SQL Queries & Visualizations":
         fig.update_traces(textposition='outside')
         fig.update_layout(xaxis_title='Provider_Name', yaxis_title='Total Quantity of food donated')
         st.plotly_chart(fig,use_container_width=True)
+
 
 
 
